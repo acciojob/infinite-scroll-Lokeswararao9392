@@ -1,18 +1,81 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="./styles.css" type="text/css" />
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infinite-Scroll-List-Items</title>
+    <style>
+        body{
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        #container{
+            border: 5px solid black;
+            height: 300px;
+            width: 200px;
+            overflow-y: auto;
+        }
+        #list{
+            height: 100%;
+        }
+        .list-item{
+            height: 29px;
+        }
+    </style>
+</head>
+<body>
+     <div id = "container">
+       <ul id = "list">
+       </ul>
+     </div>
+     <script>
+        const list = document.getElementById("list")
+        const container = document.getElementById("container")
 
-    <title>Document</title>
-  </head>
-  <body>
-    <h2>Infinite Scroll</h2>
-    <main>
-      <ol id="infi-list"></ol>
-    </main>
-    <script src="./script.js"></script>
-  </body>
+
+        //Becuase we will create 10 list items on page load
+         let count = 11;
+
+       // create list items and append in ul
+        function createList(index){
+            const li = document.createElement("li")
+            li.innerText = `Item ${index}`
+            li.classList.add("list-item")
+
+            list.appendChild(li)
+            console.log(count,"list items count")
+        }
+        //Initial 10 list items
+        for(let i=0;i<10;i++){
+           createList(i+1)
+        }
+
+       /* -:using scrollend event:-
+        container.addEventListener("scrollend",()=>{
+            createList(count++)
+            createList(count++)
+
+            console.log("scroll height =>",container.scrollHeight,"client height =>",container.clientHeight,"scroll top =>",container.scrollTop)
+        })
+       */
+
+       // Identify when user stopped scrolling
+       container.addEventListener("scroll",()=>{
+        if(container.clientHeight + container.scrollTop >= container.scrollHeight){
+            createList(count++)
+            createList(count++)
+
+         //   console.log("scroll height =>",container.scrollHeight,"client height =>",container.clientHeight,"scroll top =>",container.scrollTop)
+
+        }
+       })
+       
+
+     </script>
+</body>
 </html>
